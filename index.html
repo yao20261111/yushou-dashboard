@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>预收大屏 · 2026-11</title>
+<style>
+:root {
+  --bg:#070d1a; --bg2:#0a1226; --card:rgba(13,25,50,.72); --line:rgba(56,189,248,.18);
+  --txt:#d7e6ff; --dim:#5f7ba6; --cyan:#22d3ee; --blue:#3b82f6; --green:#34d399; --red:#f87171; --orange:#fbbf24;
+  --glow:0 0 12px rgba(34,211,238,.25), inset 0 0 24px rgba(59,130,246,.06);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background:
+    radial-gradient(1200px 500px at 15% -10%, rgba(34,211,238,.10), transparent 60%),
+    radial-gradient(1000px 600px at 90% 0%, rgba(59,130,246,.12), transparent 55%),
+    radial-gradient(900px 500px at 50% 110%, rgba(139,92,246,.08), transparent 60%),
+    var(--bg);
+  color: var(--txt);
+  font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+  padding: 22px 26px 44px;
+  min-height: 100vh;
+}
+body::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background-image: linear-gradient(rgba(56,189,248,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(56,189,248,.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse at 50% 30%, #000 30%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 30%, transparent 78%);
+}
+.header, .kpis, .section, .notes { position: relative; z-index: 1; }
+.header { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+h1 {
+  font-size: 27px; letter-spacing: 2px; font-weight: 800;
+  background: linear-gradient(90deg, #7dd3fc, #22d3ee 40%, #818cf8 80%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  text-shadow: 0 0 26px rgba(34,211,238,.35);
+}
+h1 .ico { -webkit-text-fill-color: initial; }
+.meta { color: var(--dim); font-size: 12.5px; letter-spacing: .5px; }
+.kpis { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 22px; }
+.kpi {
+  flex: 1; min-width: 170px; padding: 14px 18px; border-radius: 12px;
+  background: linear-gradient(160deg, rgba(20,38,74,.85), rgba(10,20,42,.85));
+  border: 1px solid var(--line); box-shadow: var(--glow);
+}
+.kpi .t { font-size: 12px; color: var(--dim); letter-spacing: 1px; }
+.kpi .v {
+  font-size: 24px; font-weight: 800; margin-top: 4px; font-variant-numeric: tabular-nums;
+  color: #e8f6ff; text-shadow: 0 0 14px rgba(34,211,238,.45);
+}
+.kpi .s { font-size: 12px; color: var(--cyan); margin-top: 3px; opacity: .85; }
+.section {
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  padding: 18px 22px 22px; margin-bottom: 24px; box-shadow: 0 8px 30px rgba(2,8,26,.55);
+  backdrop-filter: blur(6px);
+}
+.section > h2 { font-size: 19px; margin-bottom: 4px; display: flex; align-items: center; gap: 10px; letter-spacing: 1px; }
+.section > h2::before { content: ""; width: 4px; height: 18px; border-radius: 2px; background: linear-gradient(180deg, #22d3ee, #3b82f6); box-shadow: 0 0 10px rgba(34,211,238,.8); }
+.badge { font-size: 11px; color: #a5f3fc; background: rgba(34,211,238,.12); border: 1px solid rgba(34,211,238,.35); border-radius: 4px; padding: 2px 9px; font-weight: 400; letter-spacing: 1px; }
+.sec-desc { font-size: 12px; color: var(--dim); margin-bottom: 12px; }
+h3.sub { font-size: 14px; margin: 16px 0 9px; color: #9fc3f5; display: flex; align-items: center; gap: 8px; letter-spacing: 1px; }
+h3.sub .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 8px var(--cyan); display: inline-block; }
+h3.sub .dot.today { background: var(--orange); box-shadow: 0 0 8px var(--orange); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { border: 1px solid rgba(56,189,248,.14); padding: 7px 10px; text-align: center; }
+thead th { background: rgba(30,58,110,.55); color: #9fc3f5; font-weight: 600; font-size: 12.5px; letter-spacing: 1px; }
+th.grp { font-size: 13px; }
+th.g1 { background: rgba(34,211,238,.14); color: #67e8f9; border-bottom: none; }
+th.g2 { background: rgba(251,191,36,.10); color: #fcd34d; border-bottom: none; }
+td.name { font-weight: 600; color: #eaf4ff; }
+td.dim { color: var(--dim); font-size: 12px; }
+td.num { font-variant-numeric: tabular-nums; color: #cfe6ff; }
+td.pos { color: var(--green); }
+td.neg { color: var(--red); }
+td.strong { font-weight: 700; color: #7dd3fc; text-shadow: 0 0 10px rgba(125,211,252,.35); }
+tr.total td { background: rgba(34,211,238,.08); font-weight: 700; color: #e8f6ff; border-top: 1px solid rgba(34,211,238,.4); }
+tbody tr:hover td { background: rgba(56,189,248,.07); }
+.tag { font-size: 10px; background: rgba(251,191,36,.15); color: #fcd34d; border: 1px solid rgba(251,191,36,.4); border-radius: 3px; padding: 1px 5px; }
+.notes { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 22px; font-size: 12px; color: var(--dim); line-height: 1.9; }
+.notes b { color: #9fc3f5; }
+.today-table thead th { background: rgba(251,146,60,.10); color: #fdba74; }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1><span class="ico">⚡</span> 预收数据大屏 · 2026-11</h1>
+  <span class="meta">数据源：LLS 预收明细（成单日期 2026-11-01 ~ 2026-11-29）+ 美团299订单表</span>
+  <span class="meta">生成时间：2026-11-30 08:15:33</span>
+</div>
+
+<div class="kpis">
+  <div class="kpi"><div class="t">本月收款净金额（顾问口径）</div><div class="v">¥ 1,430,357</div><div class="s">今日 ¥ 102,099</div></div>
+  <div class="kpi"><div class="t">本月新签收款（校区口径）</div><div class="v">¥ 1,439,025</div><div class="s">今日 ¥ 107,600</div></div>
+  <div class="kpi"><div class="t">本月新签人头（校区口径）</div><div class="v">52</div><div class="s">今日 3</div></div>
+  <div class="kpi"><div class="t">本月续费收款（学管口径）</div><div class="v">¥ 23,120</div><div class="s">今日 ¥ 0</div></div>
+  <div class="kpi"><div class="t">美团299单（本月）</div><div class="v">55</div><div class="s">今日 4</div></div>
+</div>
+
+<div class="section">
+  <h2>顾问板块 <span class="badge">业绩归属人 = 顾问</span></h2>
+  <div class="sec-desc">收款金额=支付金额合计（另加美团299加成）；收款净金额=收款金额−退款金额（=LLS支付净收款）；收款定金=下单人是顾问但业绩归属人为空；新签人头=业绩类型「新签」且按学员聚合收款≥10000（学员去重）</div>
+  <h3 class="sub"><span class="dot"></span>2026-11 月累计</h3>
+  <table class="month-table"><thead><tr><th>顾问</th><th>校区</th><th>收款金额</th><th>退款金额</th><th>收款净金额</th><th>新签人头</th><th>收款定金</th><th>美团299单</th></tr></thead><tbody><tr><td class="name">苏婵</td><td class="dim">时代广场校区</td><td class="num pos">492,008</td><td class="num neg">0</td><td class="num strong">492,008</td><td class="num">6</td><td class="num">-</td><td class="num dim">11</td></tr><tr><td class="name">史连军</td><td class="dim">九鼎新天地校区</td><td class="num pos">148,093</td><td class="num neg">0</td><td class="num strong">148,093</td><td class="num">4</td><td class="num">-</td><td class="num dim">3</td></tr><tr><td class="name">耿斐斐</td><td class="dim">国弘巨正校区</td><td class="num pos">167,204</td><td class="num neg">41,834</td><td class="num strong">125,371</td><td class="num">3</td><td class="num">-</td><td class="num dim">3</td></tr><tr><td class="name">裴永昌</td><td class="dim">国弘巨正校区</td><td class="num pos">120,787</td><td class="num neg">0</td><td class="num strong">120,787</td><td class="num">2</td><td class="num">3,000</td><td class="num dim">-</td></tr><tr><td class="name">董明会</td><td class="dim">睿海中心校区</td><td class="num pos">120,768</td><td class="num neg">0</td><td class="num strong">120,768</td><td class="num">5</td><td class="num">3,000</td><td class="num dim">11</td></tr><tr><td class="name">李春晓</td><td class="dim">瀚宇国际校区</td><td class="num pos">120,011</td><td class="num neg">0</td><td class="num strong">120,011</td><td class="num">1</td><td class="num">2,000</td><td class="num dim">7</td></tr><tr><td class="name">季晨凯</td><td class="dim">经开七大街校区</td><td class="num pos">86,879</td><td class="num neg">3,987</td><td class="num strong">82,892</td><td class="num">2</td><td class="num">-</td><td class="num dim">-</td></tr><tr><td class="name">石明昊</td><td class="dim">九鼎新天地校区</td><td class="num pos">76,251</td><td class="num neg">0</td><td class="num strong">76,251</td><td class="num">2</td><td class="num">-</td><td class="num dim">7</td></tr><tr><td class="name">邢傲</td><td class="dim">睿海中心校区</td><td class="num pos">63,685</td><td class="num neg">2,013</td><td class="num strong">61,672</td><td class="num">2</td><td class="num">-</td><td class="num dim">6</td></tr><tr><td class="name">张艳</td><td class="dim">瀚宇国际校区</td><td class="num pos">58,319</td><td class="num neg">0</td><td class="num strong">58,319</td><td class="num">1</td><td class="num">-</td><td class="num dim">-</td></tr><tr><td class="name">矫忠阳</td><td class="dim">瀚宇国际校区</td><td class="num pos">27,235</td><td class="num neg">0</td><td class="num strong">27,235</td><td class="num">1</td><td class="num">-</td><td class="num dim">2</td></tr><tr><td class="name">张艳云</td><td class="dim">睿海中心校区</td><td class="num pos">18,493</td><td class="num neg">0</td><td class="num strong">18,493</td><td class="num">1</td><td class="num">3,000</td><td class="num dim">3</td></tr><tr><td class="name">李溪岩</td><td class="dim">睿海中心校区</td><td class="num pos">598</td><td class="num neg">0</td><td class="num strong">598</td><td class="num">-</td><td class="num">1,500</td><td class="num dim">2</td></tr><tr><td class="name">陈方斌</td><td class="dim">时代广场校区</td><td class="num pos">299</td><td class="num neg">0</td><td class="num strong">299</td><td class="num">-</td><td class="num">-</td><td class="num dim">-</td></tr><tr><td class="name">张森</td><td class="dim">经开七大街校区</td><td class="num pos">0</td><td class="num neg">22,440</td><td class="num strong">-22,440</td><td class="num">-</td><td class="num">-</td><td class="num dim">-</td></tr><tr class="total"><td>总计</td><td></td><td class="num pos">1,500,630</td><td class="num neg">70,273</td><td class="num strong">1,430,357</td><td class="num">30</td><td class="num">12,500</td><td class="num">55</td></tr></tbody></table>
+  <h3 class="sub"><span class="dot today"></span>今日数据（2026-11-29）</h3>
+  <table class="today-table"><thead><tr><th>顾问</th><th>校区</th><th>收款金额</th><th>退款金额</th><th>收款净金额</th><th>新签人头</th><th>收款定金</th><th>美团299单</th></tr></thead><tbody><tr><td class="name">张艳</td><td class="dim">瀚宇国际校区</td><td class="num pos">57,720</td><td class="num neg">0</td><td class="num strong">57,720</td><td class="num">1</td><td class="num">-</td><td class="num dim">-</td></tr><tr><td class="name">董明会</td><td class="dim">睿海中心校区</td><td class="num pos">28,379</td><td class="num neg">0</td><td class="num strong">28,379</td><td class="num">1</td><td class="num">2,000</td><td class="num dim">1</td></tr><tr><td class="name">邢傲</td><td class="dim">睿海中心校区</td><td class="num pos">21,800</td><td class="num neg">0</td><td class="num strong">21,800</td><td class="num">1</td><td class="num">-</td><td class="num dim">-</td></tr><tr><td class="name">李春晓</td><td class="dim">瀚宇国际校区</td><td class="num pos">598</td><td class="num neg">0</td><td class="num strong">598</td><td class="num">-</td><td class="num">-</td><td class="num dim">2</td></tr><tr><td class="name">李溪岩</td><td class="dim">睿海中心校区</td><td class="num pos">0</td><td class="num neg">0</td><td class="num strong">0</td><td class="num">-</td><td class="num">1,500</td><td class="num dim">-</td></tr><tr><td class="name">耿斐斐</td><td class="dim">国弘巨正校区</td><td class="num pos">299</td><td class="num neg">6,698</td><td class="num strong">-6,398</td><td class="num">-</td><td class="num">-</td><td class="num dim">1</td></tr><tr class="total"><td>总计</td><td></td><td class="num pos">108,796</td><td class="num neg">6,698</td><td class="num strong">102,099</td><td class="num">3</td><td class="num">3,500</td><td class="num">4</td></tr></tbody></table>
+</div>
+
+<div class="section">
+  <h2>学管板块 <span class="badge">业绩归属人 = 学管</span></h2>
+  <div class="sec-desc">续费金额剔除王慕雨（学员）订单及299/599小单；窗口期预收定金/窗口期续费人头=下单人是学管但业绩归属为空（含王慕雨这单）；转介绍新签=新签且金额299或599</div>
+  <h3 class="sub"><span class="dot"></span>2026-11 月累计</h3>
+  <table class="month-table"><thead><tr><th>学管</th><th>校区</th><th>续费金额</th><th>窗口期预收定金</th><th>窗口期续费人头</th><th>转介绍新签</th></tr></thead><tbody><tr><td class="name">余琪琳</td><td class="dim">睿海中心校区</td><td class="num strong">15,200</td><td class="num pos">150,000</td><td class="num">-</td><td class="num">1</td></tr><tr><td class="name">孙萌</td><td class="dim">九鼎新天地校区</td><td class="num strong">7,920</td><td class="num pos">206,274</td><td class="num">-</td><td class="num">-</td></tr><tr><td class="name">朱晶雅</td><td class="dim">时代广场校区</td><td class="num strong">0</td><td class="num pos">232,376</td><td class="num">-</td><td class="num">-</td></tr><tr><td class="name">刘艳丽</td><td class="dim">经开七大街校区</td><td class="num strong">0</td><td class="num pos">197,649</td><td class="num">-</td><td class="num">-</td></tr><tr><td class="name">张文慧</td><td class="dim">时代广场校区</td><td class="num strong">0</td><td class="num pos">130,000</td><td class="num">-</td><td class="num">1</td></tr><tr><td class="name">高冰羽</td><td class="dim">经开七大街校区</td><td class="num strong">0</td><td class="num pos">104,878</td><td class="num">-</td><td class="num">-</td></tr><tr><td class="name">凌玉美</td><td class="dim">时代广场校区</td><td class="num strong">0</td><td class="num pos">82,079</td><td class="num">1 <span class="tag">含王慕雨</span></td><td class="num">-</td></tr><tr><td class="name">胡瑾瑾</td><td class="dim">经开七大街校区</td><td class="num strong">0</td><td class="num pos">65,518</td><td class="num">-</td><td class="num">-</td></tr><tr class="total"><td>总计</td><td></td><td class="num strong">23,120</td><td class="num pos">1,168,774</td><td class="num">1</td><td class="num">2</td></tr></tbody></table>
+  <h3 class="sub"><span class="dot today"></span>今日数据（2026-11-29）</h3>
+  <table class="today-table"><thead><tr><th>学管</th><th>校区</th><th>续费金额</th><th>窗口期预收定金</th><th>窗口期续费人头</th><th>转介绍新签</th></tr></thead><tbody><tr><td class="name">余琪琳</td><td class="dim">睿海中心校区</td><td class="num strong">0</td><td class="num pos">150,000</td><td class="num">-</td><td class="num">-</td></tr><tr><td class="name">刘艳丽</td><td class="dim">经开七大街校区</td><td class="num strong">0</td><td class="num pos">17,195</td><td class="num">-</td><td class="num">-</td></tr><tr class="total"><td>总计</td><td></td><td class="num strong">0</td><td class="num pos">167,195</td><td class="num">0</td><td class="num">0</td></tr></tbody></table>
+</div>
+
+<div class="section">
+  <h2>校区板块 <span class="badge">顾问校区 + 学管校区 分摊</span></h2>
+  <div class="sec-desc">新签按顾问校区映射归属；续费/窗口期/转介绍按学管校区映射归属；新签类业绩含新签/拉新/扩科</div>
+  <h3 class="sub"><span class="dot"></span>2026-11 月累计</h3>
+  <table class="month-table"><thead><tr><th rowspan="2" class="grp">校区</th><th colspan="3" class="grp g1">新签（顾问）</th><th colspan="5" class="grp g2">续费（学管）</th></tr><tr><th>收款</th><th>人头</th><th>退费</th><th>收款</th><th>窗口期定金</th><th>窗口期人头</th><th>转介绍</th><th>退费</th></tr></thead><tbody><tr><td class="name">经开七大街校区</td><td class="num pos">86,879</td><td class="num">2</td><td class="num neg">26,427</td><td class="num strong">-</td><td class="num pos">368,045</td><td class="num">-</td><td class="num">-</td><td class="num neg">7,380</td></tr><tr><td class="name">九鼎新天地校区</td><td class="num pos">221,354</td><td class="num">10</td><td class="num neg">-</td><td class="num strong">7,920</td><td class="num pos">206,274</td><td class="num">-</td><td class="num">-</td><td class="num neg">-</td></tr><tr><td class="name">时代广场校区</td><td class="num pos">489,018</td><td class="num">8</td><td class="num neg">-</td><td class="num strong">-</td><td class="num pos">444,455</td><td class="num">1</td><td class="num">1</td><td class="num neg">-</td></tr><tr><td class="name">睿海中心校区</td><td class="num pos">196,966</td><td class="num">13</td><td class="num neg">2,013</td><td class="num strong">15,200</td><td class="num pos">150,000</td><td class="num">-</td><td class="num">1</td><td class="num neg">-</td></tr><tr><td class="name">国弘巨正校区</td><td class="num pos">269,734</td><td class="num">14</td><td class="num neg">41,834</td><td class="num strong">-</td><td class="num pos">-</td><td class="num">-</td><td class="num">-</td><td class="num neg">-</td></tr><tr><td class="name">瀚宇国际校区</td><td class="num pos">175,074</td><td class="num">5</td><td class="num neg">-</td><td class="num strong">-</td><td class="num pos">-</td><td class="num">-</td><td class="num">-</td><td class="num neg">-</td></tr><tr class="total"><td>总计</td><td class="num pos">1,439,025</td><td class="num">52</td><td class="num neg">70,273</td><td class="num strong">23,120</td><td class="num pos">1,168,774</td><td class="num">1</td><td class="num">2</td><td class="num neg">7,380</td></tr></tbody></table>
+  <h3 class="sub"><span class="dot today"></span>今日数据（2026-11-29）</h3>
+  <table class="today-table"><thead><tr><th rowspan="2" class="grp">校区</th><th colspan="3" class="grp g1">新签（顾问）</th><th colspan="5" class="grp g2">续费（学管）</th></tr><tr><th>收款</th><th>人头</th><th>退费</th><th>收款</th><th>窗口期定金</th><th>窗口期人头</th><th>转介绍</th><th>退费</th></tr></thead><tbody><tr><td class="name">经开七大街校区</td><td class="num pos">0</td><td class="num">-</td><td class="num neg">-</td><td class="num strong">-</td><td class="num pos">17,195</td><td class="num">-</td><td class="num">-</td><td class="num neg">-</td></tr><tr><td class="name">睿海中心校区</td><td class="num pos">49,880</td><td class="num">2</td><td class="num neg">-</td><td class="num strong">-</td><td class="num pos">150,000</td><td class="num">-</td><td class="num">-</td><td class="num neg">-</td></tr><tr><td class="name">国弘巨正校区</td><td class="num pos">0</td><td class="num">-</td><td class="num neg">6,698</td><td class="num strong">-</td><td class="num pos">-</td><td class="num">-</td><td class="num">-</td><td class="num neg">-</td></tr><tr><td class="name">瀚宇国际校区</td><td class="num pos">57,720</td><td class="num">1</td><td class="num neg">-</td><td class="num strong">-</td><td class="num pos">-</td><td class="num">-</td><td class="num">-</td><td class="num neg">-</td></tr><tr class="total"><td>总计</td><td class="num pos">107,600</td><td class="num">3</td><td class="num neg">6,698</td><td class="num strong">0</td><td class="num pos">167,195</td><td class="num">0</td><td class="num">0</td><td class="num neg">0</td></tr></tbody></table>
+</div>
+
+<div class="notes">
+  <b>口径说明</b><br>
+  ① 数据范围：LLS 预收明细，成单日期（业务流水时间）在 2026-11-01 至 2026-11-29；「今日」为当天业务流水。<br>
+  ② 顾问名单与校区映射：季晨凯/张森→经开七大街，史连军/石明昊→九鼎新天地，苏婵/王聪聪/陈方斌→时代广场，董明会/邢傲/张艳云/李溪岩→睿海中心，裴永昌/耿斐斐→国弘巨正，李春晓/矫忠阳/张艳/李锦辉→瀚宇国际。张森归经开七大街校区。<br>
+  ③ 学管名单与校区映射：高冰羽/胡瑾瑾/刘艳丽→经开七大街，朱晶雅/凌玉美/张文慧→时代广场，余琪琳→睿海中心，孙萌→九鼎新天地，龚文静→国弘巨正，段一晨→瀚宇国际。<br>
+  ④ 顾问收款金额 = 支付金额合计 + 美团299（¥299×当月成单数）；收款净金额 = 收款金额 − 退款金额（即 LLS 支付净收款口径）；新签人头 = 业绩类型「新签」、按学员聚合收款≥10000、学员去重。<br>
+  ⑤ 学管续费金额 = 业绩类型「续费」支付金额合计，剔除学员王慕雨的订单、剔除299/599；窗口期续费人头含王慕雨这单。<br>
+  ⑥ 窗口期 = 下单人是学管（顾问板块为顾问）但业绩归属人为空的订单，金额取支付金额。
+</div>
+</body>
+</html>
