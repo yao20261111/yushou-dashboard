@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>一对一学员统计 · 校区/学管</title>
+<style>
+  :root { --ink:#1f2329; --sub:#646a73; --line:#e5e6eb; --bg:#f5f6f7; --card:#ffffff;
+          --yp:#2f66d3; --yp-bg:#eef3fd; --jz:#c2620a; --jz-bg:#fdf4ea; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif; background:var(--bg); color:var(--ink); padding:32px 40px; }
+  .hd { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:6px; }
+  h1 { font-size:24px; font-weight:600; }
+  .meta { color:var(--sub); font-size:13px; }
+  .cards { display:flex; gap:16px; margin:18px 0 22px; }
+  .card { flex:1; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 20px; }
+  .card .lb { font-size:12px; color:var(--sub); margin-bottom:8px; }
+  .card .v { font-size:22px; font-weight:600; letter-spacing:.5px; }
+  .card .v.yp { color:var(--yp); } .card .v.jz { color:var(--jz); }
+  .card.yp { background:var(--yp-bg); border-color:#d5e2f8; }
+  .card.jz { background:var(--jz-bg); border-color:#f5dfc3; }
+  .tbl-wrap { background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:auto; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { padding:11px 14px; text-align:center; white-space:nowrap; border-bottom:1px solid var(--line); }
+  th { background:#fafbfc; color:var(--sub); font-weight:500; font-size:13px; position:sticky; top:0; }
+  td.c-l, th.c-l { text-align:left; }
+  td.b { font-weight:600; }
+  td.hl-yp { color:var(--yp); background:rgba(47,102,211,.04); }
+  td.hl-jz { color:var(--jz); background:rgba(194,98,10,.04); }
+  tr.total-row td { background:#fafbfc; font-weight:700; border-top:2px solid var(--ink); }
+  .note { margin-top:14px; color:var(--sub); font-size:12.5px; line-height:1.9; }
+  .note b { color:var(--ink); font-weight:600; }
+  @media (max-width: 900px) { body{padding:16px;} .cards{flex-wrap:wrap;} .card{min-width:44%;} }
+</style>
+</head>
+<body>
+  <div class="hd">
+    <h1>一对一学员统计 · 校区 / 学管</h1>
+    <div class="meta">数据源：LLS 一对一学员数据（学员明细表） · 抓取时间 2026-12-02 11:55 · 共 3300 行</div>
+  </div>
+
+  <div class="cards">
+    <div class="card "><div class="lb">在册学员（未结课去重）</div><div class="v ">379</div></div>
+    <div class="card yp"><div class="lb">预排学员 / 总课时</div><div class="v yp">236 人 / 5,539 h</div></div>
+    <div class="card jz"><div class="lb">结转学员 / 总课时</div><div class="v jz">1051 人 / 90,824 h</div></div>
+    <div class="card "><div class="lb">预排生均 / 结转生均</div><div class="v ">23.5 / 86.4 h</div></div>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th><th class="c-l">校区</th><th class="c-l">学管</th><th>目标</th>
+          <th>在册学员</th><th>预排学员</th><th>结转学员</th>
+          <th>预排总课时</th><th>结转总课时</th><th>预排生均</th><th>结转生均</th>
+        </tr>
+      </thead>
+      <tbody>
+      <tr>
+        <td>1</td>
+        <td class="c-l">经开七大街校区</td>
+        <td class="c-l">胡瑾瑾</td>
+        <td>654.99</td>
+        <td class="b">49</td>
+        <td class="b hl-yp">29</td>
+        <td class="b hl-jz">153</td>
+        <td class="hl-yp">605</td>
+        <td class="hl-jz">15,754</td>
+        <td class="hl-yp">20.8</td>
+        <td class="hl-jz">103.0</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td class="c-l">经开七大街校区</td>
+        <td class="c-l">高冰羽</td>
+        <td>565.55</td>
+        <td class="b">42</td>
+        <td class="b hl-yp">23</td>
+        <td class="b hl-jz">108</td>
+        <td class="hl-yp">536</td>
+        <td class="hl-jz">8,060</td>
+        <td class="hl-yp">23.3</td>
+        <td class="hl-jz">74.6</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td class="c-l">经开七大街校区</td>
+        <td class="c-l">刘艳丽</td>
+        <td>526.31</td>
+        <td class="b">38</td>
+        <td class="b hl-yp">28</td>
+        <td class="b hl-jz">177</td>
+        <td class="hl-yp">720</td>
+        <td class="hl-jz">18,762</td>
+        <td class="hl-yp">25.7</td>
+        <td class="hl-jz">106.0</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td class="c-l">时代广场校区</td>
+        <td class="c-l">凌玉美</td>
+        <td>612.80</td>
+        <td class="b">43</td>
+        <td class="b hl-yp">23</td>
+        <td class="b hl-jz">155</td>
+        <td class="hl-yp">395</td>
+        <td class="hl-jz">14,063</td>
+        <td class="hl-yp">17.2</td>
+        <td class="hl-jz">90.7</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td class="c-l">时代广场校区</td>
+        <td class="c-l">朱晶雅</td>
+        <td>587.33</td>
+        <td class="b">42</td>
+        <td class="b hl-yp">30</td>
+        <td class="b hl-jz">96</td>
+        <td class="hl-yp">694</td>
+        <td class="hl-jz">8,618</td>
+        <td class="hl-yp">23.1</td>
+        <td class="hl-jz">89.8</td>
+      </tr>
+      <tr>
+        <td>6</td>
+        <td class="c-l">时代广场校区</td>
+        <td class="c-l">张文慧</td>
+        <td>531.89</td>
+        <td class="b">34</td>
+        <td class="b hl-yp">23</td>
+        <td class="b hl-jz">75</td>
+        <td class="hl-yp">811</td>
+        <td class="hl-jz">5,612</td>
+        <td class="hl-yp">35.2</td>
+        <td class="hl-jz">74.8</td>
+      </tr>
+      <tr>
+        <td>7</td>
+        <td class="c-l">睿海中心校区</td>
+        <td class="c-l">余琪琳</td>
+        <td>1171.02</td>
+        <td class="b">72</td>
+        <td class="b hl-yp">40</td>
+        <td class="b hl-jz">165</td>
+        <td class="hl-yp">720</td>
+        <td class="hl-jz">11,474</td>
+        <td class="hl-yp">18.0</td>
+        <td class="hl-jz">69.5</td>
+      </tr>
+      <tr>
+        <td>8</td>
+        <td class="c-l">九鼎新天地校区</td>
+        <td class="c-l">孙萌</td>
+        <td>661.67</td>
+        <td class="b">49</td>
+        <td class="b hl-yp">31</td>
+        <td class="b hl-jz">112</td>
+        <td class="hl-yp">765</td>
+        <td class="hl-jz">8,369</td>
+        <td class="hl-yp">24.7</td>
+        <td class="hl-jz">74.7</td>
+      </tr>
+      <tr>
+        <td>9</td>
+        <td class="c-l">国弘巨正校区</td>
+        <td class="c-l">龚文静</td>
+        <td>280.79</td>
+        <td class="b">8</td>
+        <td class="b hl-yp">7</td>
+        <td class="b hl-jz">8</td>
+        <td class="hl-yp">240</td>
+        <td class="hl-jz">96</td>
+        <td class="hl-yp">34.3</td>
+        <td class="hl-jz">12.0</td>
+      </tr>
+      <tr>
+        <td>10</td>
+        <td class="c-l">瀚宇国际校区</td>
+        <td class="c-l">段一晨</td>
+        <td>215.22</td>
+        <td class="b">2</td>
+        <td class="b hl-yp">2</td>
+        <td class="b hl-jz">2</td>
+        <td class="hl-yp">54</td>
+        <td class="hl-jz">18</td>
+        <td class="hl-yp">27.0</td>
+        <td class="hl-jz">9.0</td>
+      </tr>
+      <tr class="total-row">
+        <td></td><td class="c-l">合计</td><td></td>
+        <td>5807.57</td>
+        <td class="b">379</td>
+        <td class="b hl-yp">236</td>
+        <td class="b hl-jz">1051</td>
+        <td class="hl-yp">5,539</td>
+        <td class="hl-jz">90,824</td>
+        <td class="hl-yp">23.5</td>
+        <td class="hl-jz">86.4</td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note">
+    <b>口径</b>：在册学员=上课状态「未结课」按学员ID去重；预排学员=明细行已排课时&gt;0 按学员ID去重；结转学员=明细行已课消课时&gt;0 按学员ID去重；
+    预排生均=预排总课时/预排人数，结转生均=结转总课时/结转人数。生均保留1位小数，课时与人数为整数。<br>
+    <b>参考（名单外）</b>：学管为空行 1071 行（在册 93 · 预排 7 人 96h · 结转 893 人 3047h）；名单外学管 13 人共 305 行（在册 10 · 结转 218 人 11431h）；
+    全表口径：在册 482 · 预排 243 人 5635h · 结转 2160 人 105265h。<br>
+    <b>注意</b>：结转为明细表历史累计消耗（含已结课学员），如需限定时间窗（如本月）可另算。
+  </div>
+</body>
+</html>
